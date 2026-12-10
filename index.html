@@ -202,6 +202,16 @@ canvas.wave { width: 100%; height: 76px; display: block; margin-top: 12px; }
 .sk .chips { gap: 8px; }
 .sk .chip { font-size: 12.5px; padding: 4px 10px; }
 
+/* ---------- off duty ---------- */
+.hobbies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.hob { overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
+.hob:hover { transform: translateY(-4px); border-color: var(--line2); }
+.hob .pic { aspect-ratio: 4 / 3; background: #000 center / cover no-repeat; border-bottom: 1px solid var(--line); }
+.hob .pic.icon { display: grid; place-items: center; font-size: 54px; background: radial-gradient(circle at 50% 40%, rgba(155,140,255,.28), rgba(5,7,13,.9)); }
+.hob .body { padding: 14px 16px 16px; }
+.hob h3 { margin: 0 0 4px; font-size: 16px; }
+.hob p { margin: 0; color: var(--muted); font-size: 14px; }
+
 /* ---------- contact ---------- */
 .contact { padding: 34px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; }
 .contact h2 { margin-bottom: 8px; }
@@ -249,12 +259,12 @@ body.plain .reveal { opacity: 1; transform: none; }
   .gcard.wide { grid-column: auto; }
   .scanner { max-width: 380px; }
   .mission, .contact { grid-template-columns: 1fr; }
-  .grid3 { grid-template-columns: 1fr 1fr; }
+  .grid3, .hobbies { grid-template-columns: 1fr 1fr; }
   .stats { grid-template-columns: repeat(3, 1fr); }
   .nav-links { display: none; }
 }
 @media (max-width: 620px) {
-  .grid3, .skills { grid-template-columns: 1fr; }
+  .grid3, .skills, .hobbies { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat b { font-size: 24px; }
   .pub { grid-template-columns: 1fr; gap: 4px; }
@@ -284,7 +294,7 @@ body.plain .reveal { opacity: 1; transform: none; }
   <div class="nav-in">
     <a class="brand" href="#top"><i></i>M.R.RAHMAN</a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#offduty">Off duty</a><a href="#contact">Contact</a>
     </nav>
     <button class="tbtn" id="cmd-open" title="Jump anywhere (press / or Ctrl+K)">Jump <span class="kbd">/</span></button>
     <button class="tbtn" id="plain" aria-pressed="false" title="Switch to a plain, print-friendly view">Plain view</button>
@@ -473,9 +483,10 @@ body.plain .reveal { opacity: 1; transform: none; }
         <div class="org">CMVS, University of Oulu, Finland</div>
         <ul><li>Designed a <b>null-calibrated test</b> for oracle candidate selection in thermal heart-rate estimation; led the ICASSP 2027 work and the rebuttal experiments.</li>
           <li>Built thermal <b>face detection and landmark-driven ROI tracking</b> (YOLO) and respiration / EDA-like signal extraction for the ETFA 2026 paper.</li></ul></div>
-      <div class="tl reveal"><div class="when">2026</div><h3>M.Sc. Computer Science and Engineering (Artificial Intelligence)</h3>
-        <div class="org">University of Oulu, Finland</div>
-        <ul><li>Thesis: <b>Thermal Video-Based Physiological Signal Estimation Using End-to-End Deep Learning Models</b>, adapting rPPG video models to facial thermal video.</li></ul></div>
+      <div class="tl reveal"><div class="when">2026</div><h3>M.Sc. (Tech.) Computer Science and Engineering · Artificial Intelligence</h3>
+        <div class="org">University of Oulu, Finland · 2-year, 120 ECTS research-oriented programme</div>
+        <ul><li>Artificial Intelligence study option: <b>machine learning, machine vision and data mining</b>, with a strong base in programming and mathematics.</li>
+          <li>Thesis: <b>Thermal Video-Based Physiological Signal Estimation Using End-to-End Deep Learning Models</b>, done at CMVS. I adapted end-to-end rPPG video models to facial thermal video for breathing, heart-rate-related and EDA-like signals, and built the preprocessing, ROI extraction, signal alignment and evaluation pipelines.</li></ul></div>
       <div class="tl reveal"><div class="when">Jun 2025 – Aug 2025</div><h3>Assistant Researcher (summer)</h3>
         <div class="org">CMVS, University of Oulu, Finland</div>
         <ul><li>Wrote a <b>real-time thermal imaging application</b> for the ThermApp camera: USB protocol, frame parsing, flat-field calibration, temperature extraction and YOLOv11 face detection.</li></ul></div>
@@ -530,6 +541,23 @@ body.plain .reveal { opacity: 1; transform: none; }
       <div class="panel sk reveal"><h3>Software</h3><div class="chips"><span class="chip">Python (NumPy, pandas, SciPy, scikit-learn)</span><span class="chip">C</span><span class="chip">MATLAB</span><span class="chip">Flask</span><span class="chip">REST APIs</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">LaTeX</span></div></div>
     </div>
     <p class="lede" style="margin-top:22px;font-size:15px">Languages: English (fluent, IELTS 7.0) · Bengali (native) · Hindi (conversational) · Finnish (basic). Course: Supervised Machine Learning, Stanford Online.</p>
+  </section>
+
+  <!-- ================= OFF DUTY ================= -->
+  <section id="offduty">
+    <p class="eyebrow">Off duty</p>
+    <h2>Beyond the lab</h2>
+    <p class="lede">What keeps me curious and balanced outside research.</p>
+    <div class="hobbies">
+      <article class="panel hob reveal"><div class="pic" style="background-image:url(assets/hobby_adventure.jpg)" role="img" aria-label="Standing on a bridge in the mountains"></div>
+        <div class="body"><h3>Adventure &amp; exploration</h3><p>New places, new trails, and getting out of my comfort zone. It keeps life exciting and builds resilience.</p></div></article>
+      <article class="panel hob reveal"><div class="pic" style="background-image:url(assets/hobby_rides.jpg)" role="img" aria-label="Motorbike in an open field under a stormy sky"></div>
+        <div class="body"><h3>Rides</h3><p>Long rides clear my head and are often where research ideas fall into place.</p></div></article>
+      <article class="panel hob reveal"><div class="pic" style="background-image:url(assets/hobby_photography.jpg)" role="img" aria-label="Night photo of the moon above trees"></div>
+        <div class="body"><h3>Photography</h3><p>Landscapes and everyday moments, often in low light. Good training for someone who builds cameras into sensors.</p></div></article>
+      <article class="panel hob reveal"><div class="pic icon" aria-hidden="true">🎓</div>
+        <div class="body"><h3>Teaching &amp; mentoring</h3><p>Over seven years of teaching. Explaining hard ideas simply makes me a better researcher and communicator.</p></div></article>
+    </div>
   </section>
 
   <!-- ================= CONTACT ================= -->
@@ -743,7 +771,7 @@ body.plain .reveal { opacity: 1; transform: none; }
   } else document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
 
   // ---------- command palette ----------
-  const CMDS = [['Research', '#research', 'mission log oracle thermal'], ['Publications', '#publications', 'papers doi'], ['Experience', '#experience', 'work education timeline'], ['Projects', '#projects', 'github builds thermapp'], ['Skills', '#skills', 'toolkit python pytorch'], ['Contact', '#contact', 'email linkedin'],
+  const CMDS = [['Research', '#research', 'mission log oracle thermal'], ['Publications', '#publications', 'papers doi'], ['Experience', '#experience', 'work education timeline'], ['Projects', '#projects', 'github builds thermapp'], ['Skills', '#skills', 'toolkit python pytorch'], ['Off duty', '#offduty', 'hobbies photography adventure teaching'], ['Contact', '#contact', 'email linkedin'],
     ['Download CV', 'assets/Rahman_MohammadRakibur_CV.pdf', 'resume pdf'], ['Email me', 'mailto:mohammad.r.rahman@oulu.fi', 'mail contact'], ['GitHub', 'https://github.com/Rakibrahman016', 'code repos'], ['Google Scholar', 'https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ', 'citations papers'], ['Toggle plain view', 'plain', 'theme light print']];
   const cmd = $('#cmd'), cin = $('#cmd-in'), clist = $('#cmd-list');
   let sel = 0, shown = CMDS;
