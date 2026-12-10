@@ -65,7 +65,7 @@ h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 14px; let
 .panel.corners::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: var(--r); }
 
 /* ---------- hero ---------- */
-.hero { min-height: calc(100vh - 60px); display: grid; grid-template-columns: 1.25fr .85fr; gap: 48px; align-items: center; padding-top: 40px; }
+.hero { display: grid; grid-template-columns: 1.25fr .85fr; gap: 48px; align-items: center; padding: 56px 0 40px; }
 .hero h1 { font-size: clamp(40px, 6.4vw, 74px); line-height: 1.02; margin: 8px 0 18px; letter-spacing: -.025em; }
 .hero h1 span { background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--hot2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .role { font: 15px var(--mono); color: var(--muted); margin: 0; }
@@ -145,6 +145,19 @@ h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 14px; let
 canvas.wave { width: 100%; height: 76px; display: block; margin-top: 12px; }
 .fig { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; align-self: start; }
 .fig figcaption { background: var(--bg2); color: var(--muted); font-size: 12px; padding: 8px 10px; }
+
+/* ---------- experiment galleries (figures from my Digital Humans seminar talk) ---------- */
+.subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 8px 0 14px; }
+.subhead h3 { margin: 0; font-size: 20px; }
+.subhead small { font: 12px var(--mono); color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 30px; }
+.gcard { margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+.gcard.wide { grid-column: span 2; }
+.gcard .media { background: #000; display: grid; place-items: center; flex: 1; min-height: 170px; }
+.gcard .media.light { background: #fff; padding: 10px; }
+.gcard .media img { width: 100%; height: auto; max-height: 340px; object-fit: contain; }
+.gcard figcaption { padding: 12px 14px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); }
+.gcard figcaption b { color: var(--text); display: block; font-size: 14.5px; margin-bottom: 2px; }
 
 /* ---------- publications ---------- */
 .pubs { display: grid; gap: 12px; }
@@ -231,7 +244,9 @@ body.plain .reveal { opacity: 1; transform: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
 @media (max-width: 980px) {
-  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 30px; gap: 30px; }
+  .hero { grid-template-columns: 1fr; padding-top: 30px; gap: 30px; }
+  .gallery { grid-template-columns: 1fr; }
+  .gcard.wide { grid-column: auto; }
   .scanner { max-width: 380px; }
   .mission, .contact { grid-template-columns: 1fr; }
   .grid3 { grid-template-columns: 1fr 1fr; }
@@ -347,6 +362,26 @@ body.plain .reveal { opacity: 1; transform: none; }
       </div>
     </article>
 
+    <div class="subhead reveal"><h3>Inside the experiments: is there a pulse in thermal video?</h3><small>public iBVP dataset · from my Digital Humans seminar talk, Dec 2026</small></div>
+    <div class="gallery">
+      <figure class="panel gcard wide reveal">
+        <div class="media"><img src="assets/exp_eulerian_x50.gif" alt="Eulerian video magnification of thermal faces at four settings, at rest and during hard maths" loading="lazy" width="768" height="392"></div>
+        <figcaption><b>Eulerian video magnification, ×50</b>Top: rest. Bottom: hard maths. In both, the true heart-rate band (2nd) looks the same as a wrong band (3rd) and another person's rate (4th).</figcaption>
+      </figure>
+      <figure class="panel gcard reveal">
+        <div class="media light"><img src="assets/exp_pulse_maps.png" alt="Pulse strength maps for RGB and thermal faces" loading="lazy" width="250" height="122"></div>
+        <figcaption><b>Where is the pulse?</b>RGB (left): forehead and cheeks light up. Thermal (right): only noise.</figcaption>
+      </figure>
+      <figure class="panel gcard wide reveal">
+        <div class="media light"><img src="assets/exp_hr_spectrogram.png" alt="Heart-rate spectrograms from an ear sensor and a thermal face" loading="lazy" width="360" height="120"></div>
+        <figcaption><b>Heart rate over time</b>Ear sensor (left): a clear heart-rate line. Thermal face (right): no line.</figcaption>
+      </figure>
+      <figure class="panel gcard reveal">
+        <div class="media light"><img src="assets/exp_low_light.png" alt="Median heart-rate error as RGB light is reduced, with and without thermal and head motion" loading="lazy" width="485" height="360"></div>
+        <figcaption><b>When the light goes down</b>In the dark, adding thermal keeps the error lower, but only through head motion.</figcaption>
+      </figure>
+    </div>
+
     <!-- ETFA -->
     <article class="panel corners mission reveal">
       <div>
@@ -385,6 +420,22 @@ body.plain .reveal { opacity: 1; transform: none; }
       </div>
       <figure class="fig"><img src="assets/thesisplan_sm.jpg" alt="Diagram of the multimodal non-contact physiological monitoring pipeline" loading="lazy" width="1200" height="461"><figcaption>System overview: thermal, RGB-D and wearable references.</figcaption></figure>
     </article>
+
+    <div class="subhead reveal"><h3>First use case: breathing monitoring</h3><small>thermal works in low light and shows breathing at the nose</small></div>
+    <div class="gallery">
+      <figure class="panel gcard reveal">
+        <div class="media"><img src="assets/exp_thermal_breathing.gif" alt="Thermal video of a face breathing" loading="lazy" width="432" height="432"></div>
+        <figcaption><b>Breathing, from thermal video</b>Air flowing through the nose changes its temperature with every breath.</figcaption>
+      </figure>
+      <figure class="panel gcard reveal">
+        <div class="media"><img src="assets/exp_breathing_landmarks.png" alt="Thermal faces with landmarks and facial regions of interest" loading="lazy" width="534" height="230"></div>
+        <figcaption><b>Landmarks → regions</b>Facial landmarks on the thermal frame define the nose, mouth and cheek regions that are tracked.</figcaption>
+      </figure>
+      <figure class="panel gcard reveal">
+        <div class="media light"><img src="assets/exp_breathing_signals.png" alt="Thermal breathing candidate signals compared with a reference" loading="lazy" width="622" height="232"></div>
+        <figcaption><b>Candidate breathing signals</b>Signals from different facial regions, compared with the reference over time.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- ================= PUBLICATIONS ================= -->
@@ -490,7 +541,7 @@ body.plain .reveal { opacity: 1; transform: none; }
         <p class="lede" style="margin:0">I'm interested in research internships in computer vision, video understanding for health, multimodal learning and on-device perception.</p>
       </div>
       <ul>
-        <li><span>email</span><a href="mailto:rakib016706@gmail.com">rakib016706@gmail.com</a></li>
+        <li><span>email</span><a href="mailto:mohammad.r.rahman@oulu.fi">mohammad.r.rahman@oulu.fi</a></li>
         <li><span>linkedin</span><a href="https://www.linkedin.com/in/mohammad-rakibur-rahman-b13425207/" target="_blank" rel="noopener">mohammad-rakibur-rahman</a></li>
         <li><span>github</span><a href="https://github.com/Rakibrahman016" target="_blank" rel="noopener">Rakibrahman016</a></li>
         <li><span>scholar</span><a href="https://scholar.google.com/citations?hl=en&amp;user=AHQxvEcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
@@ -693,7 +744,7 @@ body.plain .reveal { opacity: 1; transform: none; }
 
   // ---------- command palette ----------
   const CMDS = [['Research', '#research', 'mission log oracle thermal'], ['Publications', '#publications', 'papers doi'], ['Experience', '#experience', 'work education timeline'], ['Projects', '#projects', 'github builds thermapp'], ['Skills', '#skills', 'toolkit python pytorch'], ['Contact', '#contact', 'email linkedin'],
-    ['Download CV', 'assets/Rahman_MohammadRakibur_CV.pdf', 'resume pdf'], ['Email me', 'mailto:rakib016706@gmail.com', 'mail contact'], ['GitHub', 'https://github.com/Rakibrahman016', 'code repos'], ['Google Scholar', 'https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ', 'citations papers'], ['Toggle plain view', 'plain', 'theme light print']];
+    ['Download CV', 'assets/Rahman_MohammadRakibur_CV.pdf', 'resume pdf'], ['Email me', 'mailto:mohammad.r.rahman@oulu.fi', 'mail contact'], ['GitHub', 'https://github.com/Rakibrahman016', 'code repos'], ['Google Scholar', 'https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ', 'citations papers'], ['Toggle plain view', 'plain', 'theme light print']];
   const cmd = $('#cmd'), cin = $('#cmd-in'), clist = $('#cmd-list');
   let sel = 0, shown = CMDS;
   const render = () => {
