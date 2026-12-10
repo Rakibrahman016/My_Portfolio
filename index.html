@@ -1,891 +1,718 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mohammad Rakibur Rahman</title>
-  <meta name="description" content="Portfolio of Mohammad Rakibur Rahman, MSc student at the University of Oulu working on computer vision, thermal imaging, multimodal physiological monitoring, and intelligent sensing systems." />
-  <link rel="canonical" href="https://rakibrahman016.github.io/My_Portfolio/" />
-  <meta property="og:title" content="Mohammad Rakibur Rahman" />
-  <meta property="og:description" content="Computer vision, thermal imaging, multimodal physiological monitoring, and intelligent sensing systems. Based in Oulu, Finland." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://rakibrahman016.github.io/My_Portfolio/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="color-scheme" content="light dark" />
-  <link rel="icon" href="favicon.ico" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Rakibur Rahman · Computer Vision & Contactless Physiological Sensing</title>
+<meta name="description" content="Doctoral researcher at CMVS, University of Oulu. Computer vision for contactless physiological sensing from thermal and RGB video.">
+<meta property="og:title" content="Mohammad Rakibur Rahman · Computer Vision Researcher">
+<meta property="og:description" content="Contactless physiological sensing from thermal and RGB video. Doctoral researcher, CMVS, University of Oulu.">
+<meta property="og:image" content="assets/rakib_sm.jpg">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cpath d='M8 36h12l5-14 8 26 6-18 4 6h13' fill='none' stroke='%235ef2ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #05070d; --bg2: #0a0f1c; --panel: rgba(14, 22, 40, .72); --line: rgba(94, 242, 255, .18); --line2: rgba(94, 242, 255, .38);
+  --text: #e6f1ff; --muted: #8fa3bf; --cyan: #5ef2ff; --violet: #9b8cff; --hot: #ff8a3d; --hot2: #ff3d81; --ok: #5fffa8;
+  --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--cyan); color: #000; padding: 8px 12px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
 
-  <style>
-    :root{
-      --bg: #f9fafb;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --brand-900: #0d47a1;
-      --brand-700: #1976d2;
-      --surface: #ffffff;
-      --ring: #dbeafe;
-      --chip-bg: #e3f2fd;
-      --chip-fg: #0d47a1;
-      --shadow: 0 1px 4px rgba(0,0,0,.08);
-      --border: #e5e7eb;
-      --maxw: 1100px;
-    }
+#bg { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(1200px 700px at 75% -10%, rgba(155,140,255,.16), transparent 60%),
+              radial-gradient(900px 600px at -10% 30%, rgba(94,242,255,.10), transparent 60%); }
 
-    [data-theme="dark"]{
-      --bg: #0b111b;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --brand-900: #93c5fd;
-      --brand-700: #60a5fa;
-      --surface: #0f172a;
-      --ring: #1e293b;
-      --chip-bg: #0b2347;
-      --chip-fg: #93c5fd;
-      --shadow: 0 1px 4px rgba(0,0,0,.35);
-      --border: #1f2937;
-    }
+/* ---------- boot ---------- */
+#boot { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: grid; place-items: center; font: 14px/1.9 var(--mono); color: var(--cyan); transition: opacity .45s, visibility .45s; }
+#boot.gone { opacity: 0; visibility: hidden; }
+#boot pre { margin: 0; min-width: min(560px, 88vw); white-space: pre-wrap; font: inherit; }
+#boot .hint { position: absolute; bottom: 24px; color: var(--muted); font-size: 12px; }
+#boot .ok { color: var(--ok); }
 
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
-      line-height:1.65;
-      color:var(--text);
-      background:var(--bg);
-    }
+/* ---------- nav ---------- */
+header.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5,7,13,.72); border-bottom: 1px solid var(--line); }
+.nav-in { max-width: 1160px; margin: auto; display: flex; align-items: center; gap: 12px; padding: 12px 22px; }
+.brand { font: 600 14px var(--mono); color: var(--text); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.brand:hover { text-decoration: none; }
+.brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: blink 2.4s infinite; }
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-links a { font: 13px var(--mono); color: var(--muted); padding: 6px 10px; border-radius: 8px; }
+.nav-links a:hover, .nav-links a.on { color: var(--text); background: rgba(94,242,255,.08); text-decoration: none; }
+.tbtn { font: 12px var(--mono); color: var(--text); background: transparent; border: 1px solid var(--line2); border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.tbtn:hover { border-color: var(--cyan); }
+.kbd { font: 11px var(--mono); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; color: var(--muted); }
 
-    img{max-width:100%; display:block}
-    a{color:var(--brand-700); text-decoration:none}
-    a:hover{text-decoration:underline}
-    .wrapper{width:min(var(--maxw), 92%); margin:0 auto}
-    .muted{color:var(--muted)}
-    .surface{background:var(--surface)}
-    .alt{background:color-mix(in oklab, var(--ring) 35%, transparent)}
+main { max-width: 1160px; margin: auto; padding: 0 22px; }
+section { padding: 88px 0 24px; scroll-margin-top: 60px; }
+.eyebrow { font: 12px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); margin: 0 0 10px; }
+.eyebrow::before { content: "// "; color: var(--muted); }
+h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
+.lede { color: var(--muted); max-width: 760px; margin: 0 0 34px; font-size: 17px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); position: relative; }
+.panel.corners::before, .panel.corners::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--cyan); pointer-events: none; }
+.panel.corners::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-top-left-radius: var(--r); }
+.panel.corners::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: var(--r); }
 
-    .skip-link{
-      position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
-    }
-    .skip-link:focus{
-      position:static; width:auto; height:auto; padding:.5rem .75rem;
-      background:var(--surface); box-shadow:var(--shadow); border-radius:.5rem;
-    }
+/* ---------- hero ---------- */
+.hero { min-height: calc(100vh - 60px); display: grid; grid-template-columns: 1.25fr .85fr; gap: 48px; align-items: center; padding-top: 40px; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 74px); line-height: 1.02; margin: 8px 0 18px; letter-spacing: -.025em; }
+.hero h1 span { background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--hot2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.role { font: 15px var(--mono); color: var(--muted); margin: 0; }
+.typed { font: clamp(17px, 2.1vw, 21px)/1.5 var(--sans); color: var(--text); min-height: 3.1em; margin: 6px 0 26px; max-width: 640px; }
+.typed .cur { display: inline-block; width: .55em; height: 1.05em; background: var(--cyan); vertical-align: -3px; margin-left: 3px; animation: blink 1s steps(1) infinite; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--sans); padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line2); color: var(--text); background: rgba(94,242,255,.05); cursor: pointer; }
+.btn:hover { border-color: var(--cyan); background: rgba(94,242,255,.12); text-decoration: none; }
+.btn.primary { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #041018; border: 0; box-shadow: 0 8px 30px -8px rgba(94,242,255,.55); }
+.btn.primary:hover { filter: brightness(1.08); }
+.status { display: inline-flex; gap: 10px; align-items: center; font: 12px var(--mono); color: var(--ok); border: 1px solid rgba(95,255,168,.3); background: rgba(95,255,168,.06); border-radius: 999px; padding: 6px 12px; margin-bottom: 18px; }
+.status i { width: 7px; height: 7px; background: var(--ok); border-radius: 50%; box-shadow: 0 0 8px var(--ok); animation: blink 1.6s infinite; }
 
-    header{
-      background: linear-gradient(135deg, var(--brand-900), var(--brand-700));
-      color:#fff;
-      padding:78px 0 54px;
-      text-align:center;
-    }
+.scanner { padding: 14px; }
+.scan-frame { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 5; background: #000; cursor: crosshair; touch-action: pan-y; }
+.scan-frame img, .scan-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scan-frame canvas { opacity: 0; transition: opacity .5s; }
+.scan-frame.thermal canvas { opacity: 1; }
+.scan-frame .sweep { position: absolute; left: 0; right: 0; height: 30%; top: -30%; background: linear-gradient(transparent, rgba(94,242,255,.18), transparent); animation: sweep 4.5s linear infinite; pointer-events: none; }
+.scan-frame .ret { position: absolute; width: 74px; height: 74px; border: 1.5px solid var(--cyan); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; left: 50%; top: 36%; transition: left .12s, top .12s; }
+.scan-frame .ret::before, .scan-frame .ret::after { content: ""; position: absolute; background: var(--cyan); }
+.scan-frame .ret::before { left: 50%; top: -10px; bottom: -10px; width: 1px; }
+.scan-frame .ret::after { top: 50%; left: -10px; right: -10px; height: 1px; }
+.scan-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 11px var(--mono); color: var(--muted); margin-top: 10px; }
+.legend { height: 6px; border-radius: 3px; flex: 1; max-width: 120px; background: linear-gradient(90deg, #000004, #420a68, #932667, #dd513a, #fca50a, #fcffa4); }
 
-    header h1{
-      font-size: clamp(2rem, 2.8vw + 1rem, 3rem);
-      margin:0 0 .75rem;
-      line-height:1.15;
-    }
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 10px; }
+.stat { padding: 18px; }
+.stat b { display: block; font: 700 30px/1.1 var(--mono); color: var(--text); }
+.stat small { color: var(--muted); font-size: 13px; }
 
-    header p{
-      max-width:70ch;
-      margin:0 auto 1.25rem;
-      opacity:.96;
-    }
+/* ---------- research ---------- */
+.mission { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding: 26px; margin-bottom: 22px; }
+.mission h3 { font-size: 22px; line-height: 1.25; margin: 4px 0 10px; }
+.tag { display: inline-block; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line2); color: var(--cyan); margin: 0 6px 6px 0; }
+.tag.hot { color: var(--hot); border-color: rgba(255,138,61,.45); }
+.tag.ok { color: var(--ok); border-color: rgba(95,255,168,.4); }
+.mission p { color: var(--muted); margin: 0 0 12px; }
+.mission p b { color: var(--text); }
+.mission ul { color: var(--muted); padding-left: 18px; margin: 0 0 14px; }
+.mission li { margin-bottom: 4px; }
+.mission li b { color: var(--text); }
+.links { display: flex; gap: 14px; flex-wrap: wrap; font: 13px var(--mono); }
 
-    .cta-row{
-      display:flex;
-      gap:.75rem;
-      justify-content:center;
-      flex-wrap:wrap;
-      margin-top:1.25rem;
-    }
+.lab { padding: 18px; background: rgba(3,6,14,.75); border: 1px solid var(--line); border-radius: 12px; align-self: start; }
+.lab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 12px var(--mono); color: var(--muted); margin-bottom: 14px; }
+.lab-head b { color: var(--cyan); font-weight: 600; white-space: nowrap; }
+.bars { display: grid; gap: 14px; }
+.bar-row { display: grid; grid-template-columns: 96px 1fr 56px; gap: 10px; align-items: center; font: 13px var(--mono); }
+.bar-row span:first-child { color: var(--muted); }
+.track { height: 14px; background: rgba(255,255,255,.05); border-radius: 7px; position: relative; }
+.fill { height: 100%; border-radius: 7px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.fill.oracle { background: linear-gradient(90deg, var(--hot2), var(--hot)); }
+.fill.fixed { background: linear-gradient(90deg, var(--violet), var(--cyan)); }
+.fill.const { background: #4b5a73; }
+.const-line { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.bar-row output { text-align: right; color: var(--text); }
+.k-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 18px 0 10px; }
+.k-steps button { font: 13px var(--mono); padding: 8px 0; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.k-steps button:hover { border-color: var(--line2); color: var(--text); }
+.k-steps button[aria-pressed="true"] { border-color: var(--cyan); color: #041018; background: var(--cyan); }
+.lab-note { font-size: 14px; color: var(--muted); min-height: 4.6em; margin: 6px 0 0; }
+.lab-note b { color: var(--text); }
+.src { display: block; margin-top: 10px; font: 11px/1.5 var(--mono); color: #6b7d98; }
 
-    .btn{
-      display:inline-block;
-      padding:.7rem 1rem;
-      border-radius:.8rem;
-      background:#fff;
-      color:#0d47a1;
-      font-weight:700;
-      box-shadow:var(--shadow);
-      border:1px solid transparent;
-      cursor:pointer;
-    }
+.pipe { display: grid; gap: 8px; }
+.pipe-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.015); cursor: pointer; transition: border-color .2s, background .2s; }
+.pipe-step:hover, .pipe-step.on { border-color: var(--cyan); background: rgba(94,242,255,.07); }
+.pipe-step .n { font: 600 12px var(--mono); color: var(--cyan); width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; }
+.pipe-step b { font-size: 14px; display: block; }
+.pipe-step small { color: var(--muted); font-size: 12.5px; }
+.readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.readout { padding: 10px; border-radius: 10px; border: 1px solid var(--line); text-align: center; }
+.readout b { display: block; font: 700 20px var(--mono); }
+.readout small { color: var(--muted); font-size: 11.5px; line-height: 1.3; display: block; }
+canvas.wave { width: 100%; height: 76px; display: block; margin-top: 12px; }
+.fig { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; align-self: start; }
+.fig figcaption { background: var(--bg2); color: var(--muted); font-size: 12px; padding: 8px 10px; }
 
-    .btn:hover{text-decoration:none; border-color:var(--ring)}
-    .btn.alt{
-      background:transparent;
-      color:#fff;
-      border-color:rgba(255,255,255,.28);
-    }
+/* ---------- publications ---------- */
+.pubs { display: grid; gap: 12px; }
+.pub { padding: 18px 20px; display: grid; grid-template-columns: 80px 1fr; gap: 18px; align-items: start; }
+.pub .yr { font: 600 13px var(--mono); color: var(--cyan); padding-top: 3px; }
+.pub .t { font-weight: 650; font-size: 16.5px; line-height: 1.35; margin-bottom: 4px; }
+.pub .a { color: var(--muted); font-size: 14px; }
+.pub .a b { color: var(--text); font-weight: 600; }
+.pub .v { font: 13px var(--mono); margin-top: 6px; color: var(--muted); }
 
-    nav{
-      position:sticky;
-      top:0;
-      z-index:50;
-      background:var(--surface);
-      box-shadow:var(--shadow);
-    }
+/* ---------- timeline ---------- */
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--cyan), var(--violet), transparent); }
+.tl { position: relative; padding: 0 0 26px; }
+.tl::before { content: ""; position: absolute; left: -29px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--cyan); box-shadow: 0 0 12px rgba(94,242,255,.6); }
+.tl .when { font: 12px var(--mono); color: var(--cyan); }
+.tl h3 { margin: 2px 0 2px; font-size: 18px; }
+.tl .org { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.tl ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.tl li { margin-bottom: 4px; }
+.tl li b { color: var(--text); font-weight: 600; }
 
-    nav ul{
-      list-style:none;
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      gap:.25rem .55rem;
-      margin:0;
-      padding:.3rem 0;
-    }
+/* ---------- projects ---------- */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.proj { overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
+.proj:hover { transform: translateY(-4px); border-color: var(--line2); }
+.proj .shot { aspect-ratio: 16 / 10; background: #000 center / cover no-repeat; border-bottom: 1px solid var(--line); position: relative; }
+.proj .shot::after { content: attr(data-label); position: absolute; left: 10px; top: 10px; font: 10.5px var(--mono); letter-spacing: .1em; color: var(--cyan); background: rgba(0,0,0,.65); padding: 3px 8px; border-radius: 6px; }
+.proj .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.proj h3 { margin: 0; font-size: 17.5px; }
+.proj p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 11.5px var(--mono); color: var(--text); background: rgba(155,140,255,.1); border: 1px solid rgba(155,140,255,.28); padding: 2px 8px; border-radius: 6px; }
+.proj a { font: 13px var(--mono); }
+.more { margin-top: 18px; padding: 16px 20px; color: var(--muted); font-size: 14.5px; }
+.more b { color: var(--text); }
 
-    nav a{
-      display:block;
-      padding:.85rem .75rem;
-      border-radius:.55rem;
-      font-weight:700;
-      color:inherit;
-    }
+/* ---------- skills ---------- */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.sk { padding: 20px; }
+.sk h3 { margin: 0 0 12px; font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+.sk .chips { gap: 8px; }
+.sk .chip { font-size: 12.5px; padding: 4px 10px; }
 
-    nav a.active,
-    nav a[aria-current="page"]{
-      background:var(--ring);
-      color:var(--brand-900);
-      text-decoration:none;
-    }
+/* ---------- contact ---------- */
+.contact { padding: 34px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; }
+.contact h2 { margin-bottom: 8px; }
+.contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font: 14px var(--mono); }
+.contact li span { color: var(--muted); display: inline-block; width: 88px; }
+footer { max-width: 1160px; margin: 60px auto 0; padding: 26px 22px 40px; border-top: 1px solid var(--line); color: #6b7d98; font: 12px var(--mono); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-    section{padding:68px 0}
-    .section-title{text-align:center; margin-bottom:32px}
-    .section-title h2{
-      margin:0 0 .4rem;
-      color:var(--brand-900);
-      font-size:clamp(1.5rem, 1vw + 1rem, 2rem);
-    }
-    .section-title p{
-      margin:0 auto;
-      max-width:65ch;
-      color:var(--muted);
-    }
+/* ---------- command palette ---------- */
+#cmd { position: fixed; inset: 0; z-index: 80; background: rgba(2,4,10,.7); backdrop-filter: blur(6px); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; }
+#cmd.open { display: flex; }
+.cmd-box { width: min(560px, 92vw); background: #0b1222; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -20px #000; }
+.cmd-box input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 15px var(--mono); padding: 16px 18px; outline: none; }
+.cmd-box ul { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow: auto; }
+.cmd-box li { padding: 10px 12px; border-radius: 8px; font: 14px var(--mono); color: var(--muted); cursor: pointer; display: flex; justify-content: space-between; }
+.cmd-box li.sel { background: rgba(94,242,255,.1); color: var(--text); }
+.cmd-box li em { font-style: normal; color: #6b7d98; font-size: 12px; }
 
-    .about{
-      display:grid;
-      grid-template-columns: 1.3fr 320px;
-      gap:32px;
-      align-items:center;
-    }
+/* ---------- reveal ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+.js .reveal.in { opacity: 1; transform: none; }
 
-    .about-text p{margin:0 0 1rem}
-    .about-image img{
-      width:100%;
-      max-width:260px;
-      aspect-ratio:1/1;
-      object-fit:cover;
-      border-radius:50%;
-      box-shadow:var(--shadow);
-      margin-inline:auto;
-    }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes sweep { to { top: 100%; } }
 
-    .two-column{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
-      gap:32px;
-    }
+/* ---------- plain view (quick reading / printing) ---------- */
+body.plain { --bg: #ffffff; --bg2: #f3f5f9; --panel: #ffffff; --line: #e1e6ee; --line2: #c7d0dd; --text: #111827; --muted: #4b5563; --cyan: #0b63ce; --violet: #5b4bd6; --hot: #c2410c; --hot2: #be185d; --ok: #047857; }
+body.plain #bg, body.plain .vignette, body.plain .sweep, body.plain .ret, body.plain .panel.corners::before, body.plain .panel.corners::after, body.plain .legend { display: none; }
+body.plain .hero h1 span { color: var(--text); background: none; -webkit-text-fill-color: currentColor; }
+body.plain .lab { background: #f8fafc; }
+body.plain .btn.primary { color: #fff; background: var(--cyan); box-shadow: none; }
+body.plain header.nav { background: rgba(255,255,255,.92); }
+body.plain .k-steps button[aria-pressed="true"] { color: #fff; }
+body.plain .cmd-box { background: #fff; }
+body.plain .src, body.plain footer { color: #6b7280; }
+body.plain *, body.plain *::before, body.plain *::after { animation: none !important; }
+body.plain .reveal { opacity: 1; transform: none; }
 
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-      gap:24px;
-      align-items:start;
-    }
-
-    .card{
-      display:flex;
-      flex-direction:column;
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:14px;
-      box-shadow:var(--shadow);
-      padding:20px;
-      transition:transform .2s ease, border-color .2s ease;
-      height:100%;
-    }
-
-    .card:hover{
-      transform:translateY(-2px);
-      border-color:var(--ring);
-    }
-
-    .card > * + *{margin-top:.55rem}
-    .card h3{
-      margin:0;
-      font-size:1.15rem;
-      color:var(--brand-700);
-      line-height:1.35;
-    }
-
-    .card p{margin:0}
-    .card .spacer{margin-top:auto}
-
-    .item{
-      margin-bottom:24px;
-      padding-bottom:20px;
-      border-bottom:1px solid var(--border);
-    }
-
-    .item:last-child{
-      margin-bottom:0;
-      padding-bottom:0;
-      border-bottom:none;
-    }
-
-    .item h3{
-      margin:0 0 6px;
-      color:var(--brand-700);
-      font-size:1.15rem;
-    }
-
-    .meta{
-      display:block;
-      font-size:.95rem;
-      color:var(--muted);
-      margin-bottom:8px;
-    }
-
-    .skills-list,
-    .language-list{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px 14px;
-      list-style:none;
-      padding:0;
-      margin:10px 0 0;
-    }
-
-    .skills-list li,
-    .language-list li{
-      background:var(--chip-bg);
-      color:var(--chip-fg);
-      padding:7px 12px;
-      border-radius:999px;
-      font-size:.92rem;
-    }
-
-    .project-gallery{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
-      gap:10px;
-      margin-top:12px;
-    }
-
-    .project-gallery img{
-      aspect-ratio:4/3;
-      object-fit:cover;
-      border-radius:8px;
-    }
-
-    .thumb{
-      aspect-ratio:16/9;
-      object-fit:cover;
-      border-radius:8px;
-      width:100%;
-    }
-
-    .thesis-figure{
-      margin-top:18px;
-      border:1px solid var(--border);
-      border-radius:12px;
-      overflow:hidden;
-      background:#000;
-    }
-
-    .thesis-figure img{
-      width:100%;
-      height:auto;
-      display:block;
-    }
-
-    .thesis-figure figcaption{
-      padding:10px 14px;
-      font-size:.92rem;
-      color:var(--muted);
-      background:var(--surface);
-    }
-
-    footer{
-      background:var(--brand-900);
-      color:#fff;
-      text-align:center;
-      padding:30px 0;
-      font-size:.96rem;
-    }
-
-    footer a{color:#fff; text-decoration:underline}
-
-    @media (max-width: 820px){
-      .about{grid-template-columns:1fr}
-      header{padding:64px 0 42px}
-      section{padding:56px 0}
-    }
-  </style>
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 30px; gap: 30px; }
+  .scanner { max-width: 380px; }
+  .mission, .contact { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .nav-links { display: none; }
+}
+@media (max-width: 620px) {
+  .grid3, .skills { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat b { font-size: 24px; }
+  .pub { grid-template-columns: 1fr; gap: 4px; }
+  .bar-row { grid-template-columns: 76px 1fr 46px; font-size: 12px; }
+  section { padding-top: 64px; }
+  .mission, .contact { padding: 18px; }
+  .nav-in { padding: 10px 14px; gap: 8px; }
+  #cmd-open { display: none; }
+  main { padding: 0 16px; }
+}
+@media print {
+  #bg, .vignette, header.nav, #boot, #cmd, .cta, .scan-meta, .k-steps, .sweep, .ret, canvas.wave { display: none !important; }
+  body { background: #fff; color: #000; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 
-  <header role="banner">
-    <div class="wrapper">
-      <h1>Mohammad Rakibur Rahman</h1>
-      <p>
-        MSc student in Computer Science and Engineering at the University of Oulu, working on
-        computer vision, thermal imaging, and multimodal non-contact physiological monitoring.
-      </p>
+<div id="boot" aria-hidden="true"><pre id="boot-text"></pre><div class="hint">press any key or click to skip</div></div>
 
-      <div class="cta-row" role="group" aria-label="Primary actions">
-        <a class="btn" href="mailto:Mohammad.R.Rahman@oulu.fi">Email me</a>
-        <a class="btn alt" href="https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-        <a class="btn alt" href="https://github.com/MohammadRakiburRahman" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn alt" href="https://www.linkedin.com/in/mohammad-rakibur-rahman-b13425207/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn alt" href="https://drive.google.com/file/d/14ns6VLREtGyIaz1Y3WNSNDRzInp03iI5/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
-        <button class="btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">🌗 Theme</button>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><i></i>M.R.RAHMAN</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="tbtn" id="cmd-open" title="Jump anywhere (press / or Ctrl+K)">Jump <span class="kbd">/</span></button>
+    <button class="tbtn" id="plain" aria-pressed="false" title="Switch to a plain, print-friendly view">Plain view</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div>
+      <div class="status"><i></i>Open to research internships · 2027</div>
+      <p class="role">Doctoral Researcher · CMVS · University of Oulu, Finland</p>
+      <h1>Mohammad<br><span>Rakibur Rahman</span></h1>
+      <p class="typed"><span id="typed">I build camera systems that read breathing and pulse without touching people.</span><span class="cur" aria-hidden="true"></span></p>
+      <div class="cta">
+        <a class="btn primary" href="#research">Explore my research →</a>
+        <a class="btn" href="assets/Rahman_MohammadRakibur_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn" href="https://github.com/Rakibrahman016" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://scholar.google.com/citations?hl=en&amp;user=AHQxvEcAAAAJ" target="_blank" rel="noopener">Scholar</a>
       </div>
     </div>
-  </header>
+    <div class="panel corners scanner reveal">
+      <div class="scan-frame" id="scan" role="img" aria-label="Portrait of Mohammad Rakibur Rahman. Hover or tap to see a false-colour thermal-style view.">
+        <img id="photo" src="assets/rakib_sm.jpg" alt="" width="520" height="650">
+        <canvas id="thermal" width="520" height="650"></canvas>
+        <div class="sweep"></div>
+        <div class="ret" id="ret"></div>
+      </div>
+      <div class="scan-meta">
+        <span id="scan-mode">RGB · visible</span>
+        <span class="legend" aria-hidden="true"></span>
+        <button class="tbtn" id="scan-toggle" aria-pressed="false">Thermal view</button>
+      </div>
+    </div>
+  </section>
 
-  <nav role="navigation" aria-label="Primary">
-    <div class="wrapper">
+  <div class="stats">
+    <div class="panel stat reveal"><b>3</b><small>papers: 2 published, 1 under review</small></div>
+    <div class="panel stat reveal"><b>168</b><small>candidate estimators stress-tested</small></div>
+    <div class="panel stat reveal"><b>6,816</b><small>analysis windows, 24 participants</small></div>
+    <div class="panel stat reveal"><b>288</b><small>ROI × method configurations evaluated</small></div>
+    <div class="panel stat reveal"><b>24/24</b><small>pulse found in the RGB positive control</small></div>
+  </div>
+
+  <!-- ================= RESEARCH ================= -->
+  <section id="research">
+    <p class="eyebrow">Mission log</p>
+    <h2>Reading vital signs from video, without contact</h2>
+    <p class="lede">I work on computer vision for contactless physiological sensing: estimating breathing, pulse and sweat-related responses from thermal and RGB cameras. I work on the whole chain, from camera drivers and calibration to models and statistically honest evaluation.</p>
+
+    <!-- Oracle -->
+    <article class="panel corners mission reveal">
+      <div>
+        <span class="tag hot">ICASSP 2027 · under review</span><span class="tag">first author</span>
+        <h3>Oracle headroom without signal</h3>
+        <p>Many papers report an "oracle" score: the best result you would get if you could pick the right method for each sample using the ground truth. I showed that on facial thermal video this number can look excellent even when <b>no cardiac signal is present at all</b>.</p>
+        <ul>
+          <li>The oracle over <b>168 candidates</b> reaches <b>0.91 bpm</b> error, better than any real method.</li>
+          <li>Run it on a <b>different person's</b> thermal signal and the score barely changes (4.62 vs 4.61 bpm).</li>
+          <li>An RGB positive control finds the pulse in <b>24/24</b> participants, so the pipeline itself works.</li>
+          <li>Participant-level bootstrap CIs, cross-participant nulls, and a second thermal dataset.</li>
+        </ul>
+        <div class="links"><a href="https://github.com/Rakibrahman016/thermal-oracle" target="_blank" rel="noopener">→ code &amp; result tables</a></div>
+      </div>
+      <div class="lab" id="oracle-lab">
+        <div class="lab-head"><span>INTERACTIVE · heart-rate error (MAE, bpm)</span><b id="k-label">K = 168</b></div>
+        <div class="bars">
+          <div class="bar-row"><span>Oracle</span><div class="track"><div class="fill oracle" id="b-oracle"></div><div class="const-line"></div></div><output id="o-oracle"></output></div>
+          <div class="bar-row"><span>Best fixed</span><div class="track"><div class="fill fixed" id="b-fixed"></div><div class="const-line"></div></div><output id="o-fixed"></output></div>
+          <div class="bar-row"><span>Constant</span><div class="track"><div class="fill const" id="b-const"></div></div><output>8.61</output></div>
+        </div>
+        <div class="k-steps" role="group" aria-label="Number of candidate estimators searched"></div>
+        <p class="lab-note" id="k-note" aria-live="polite"></p>
+        <small class="src">Numbers from the paper's result tables. Shorter bar = lower error. Green line = always predicting 74.6 bpm. The data never changes; only the number of candidates searched (K) does.</small>
+      </div>
+    </article>
+
+    <!-- ETFA -->
+    <article class="panel corners mission reveal">
+      <div>
+        <span class="tag ok">IEEE ETFA 2026 · published</span><span class="tag">co-author</span>
+        <h3>Thermal imaging for contactless cardiorespiratory and sudomotor monitoring</h3>
+        <p>Thermal cameras work in the dark and reveal less about identity than RGB, which makes them attractive for monitoring operators in vehicles and factories. We built a pipeline that tracks facial regions in thermal video and separates slow sweat-related trends from faster breathing and pulse components.</p>
+        <p>My part: <b>thermal face detection and landmark-driven ROI tracking</b>, and the respiration and EDA-like signal extraction. 31 sessions of a public driver-monitoring dataset, 288 configurations, compared against contact sensors.</p>
+        <div class="links"><a href="https://doi.org/10.1109/ETFA68377.2026.11725021" target="_blank" rel="noopener">→ IEEE paper</a><a href="https://arxiv.org/abs/2602.12361" target="_blank" rel="noopener">→ arXiv</a></div>
+      </div>
+      <div class="lab">
+        <div class="lab-head"><span>PIPELINE · hover or tap a stage</span><b id="pipe-label">thermal video</b></div>
+        <div class="pipe" id="pipe">
+          <div class="pipe-step" data-k="thermal video"><span class="n">01</span><div><b>Thermal video</b><small>7.5 Hz facial thermal stream</small></div></div>
+          <div class="pipe-step" data-k="regions"><span class="n">02</span><div><b>Face landmarks → 6 ROIs</b><small>anatomical regions tracked every frame</small></div></div>
+          <div class="pipe-step" data-k="decomposition"><span class="n">03</span><div><b>Temporal decomposition</b><small>slow sudomotor trend vs. fast cardiorespiratory parts</small></div></div>
+          <div class="pipe-step" data-k="estimates"><span class="n">04</span><div><b>EDA · breathing · heart rate</b><small>spectral peaks, OMIT for HR, lag-tolerant metrics</small></div></div>
+        </div>
+        <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+        <div class="readouts">
+          <div class="readout"><b style="color:var(--cyan)">3.1</b><small>bpm breathing-rate MAE</small></div>
+          <div class="readout"><b style="color:var(--violet)">0.89</b><small>best per-session EDA correlation</small></div>
+          <div class="readout"><b style="color:var(--hot)">13.8</b><small>bpm HR MAE, limited by 7.5 Hz</small></div>
+        </div>
+        <small class="src">The waveform illustrates the signal separation; it is not recorded data.</small>
+      </div>
+    </article>
+
+    <!-- Thesis -->
+    <article class="panel corners mission reveal">
+      <div>
+        <span class="tag">PhD · 2026 – 2029</span><span class="tag">SViSenS project</span>
+        <h3>Multimodal RGB–thermal video sensorization</h3>
+        <p>My doctoral work turns synchronized RGB and thermal cameras into privacy-preserving physiological sensors for respiration, pulse and thermal autonomic trends, using RGB–thermal fusion, self-supervised embeddings and real-time edge deployment.</p>
+        <p>I am building a recording setup that combines thermal, RGB-D and contact biosensors (EDA, heart rate, breathing) as ground truth.</p>
+        <p style="font-size:14px">Supervised by Dr. Miguel Bordallo López and Dr. Constantino Álvarez Casado, Center for Machine Vision and Signal Analysis (CMVS).</p>
+      </div>
+      <figure class="fig"><img src="assets/thesisplan_sm.jpg" alt="Diagram of the multimodal non-contact physiological monitoring pipeline" loading="lazy" width="1200" height="461"><figcaption>System overview: thermal, RGB-D and wearable references.</figcaption></figure>
+    </article>
+  </section>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <section id="publications">
+    <p class="eyebrow">Publications</p>
+    <h2>Papers</h2>
+    <div class="pubs">
+      <div class="panel pub reveal"><div class="yr">2027</div><div>
+        <div class="t">Oracle Headroom Without Signal: Null-Calibrated Evaluation of Candidate Selection for Thermal Heart Rate Estimation</div>
+        <div class="a"><b>M. R. Rahman</b>, C. Álvarez Casado, M. Bordallo López</div>
+        <div class="v">IEEE ICASSP 2027 · under review · <a href="https://github.com/Rakibrahman016/thermal-oracle" target="_blank" rel="noopener">code</a></div>
+      </div></div>
+      <div class="panel pub reveal"><div class="yr">2026</div><div>
+        <div class="t">Thermal Imaging for Contactless Cardiorespiratory and Sudomotor Response Monitoring</div>
+        <div class="a">C. Álvarez Casado, <b>M. Rahman</b>, S. Sharifipour, N. Nguyen, M. Lage Cañellas, X. Wu, M. Bordallo López</div>
+        <div class="v">IEEE ETFA 2026, Västerås, Sweden · <a href="https://doi.org/10.1109/ETFA68377.2026.11725021" target="_blank" rel="noopener">DOI</a> · <a href="https://arxiv.org/abs/2602.12361" target="_blank" rel="noopener">arXiv</a></div>
+      </div></div>
+      <div class="panel pub reveal"><div class="yr">2023</div><div>
+        <div class="t">A Multichannel Localization Method for Camouflaged Object Detection</div>
+        <div class="a"><b>M. R. Rahman</b>, M. M. Chowdhury, M. S. R. Sarkar, M. S. Karim</div>
+        <div class="v">IEEE ICIP 2023 · presented at the conference · <a href="https://doi.org/10.1109/ICIP49359.2023.10222056" target="_blank" rel="noopener">DOI</a> · <a href="https://github.com/Rakibrahman016/Multichannel-Localization-ICIP-2023" target="_blank" rel="noopener">code</a></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <p class="eyebrow">Flight path</p>
+    <h2>Experience &amp; education</h2>
+    <div class="timeline">
+      <div class="tl reveal"><div class="when">Dec 2026 – present</div><h3>Doctoral Researcher · D.Sc. (Tech.) Computer Science and Engineering</h3>
+        <div class="org">CMVS, University of Oulu, Finland</div>
+        <ul><li>Multimodal RGB–thermal video sensorization for contactless health monitoring (SViSenS project).</li></ul></div>
+      <div class="tl reveal"><div class="when">Feb 2026 – Dec 2026</div><h3>Assistant Researcher</h3>
+        <div class="org">CMVS, University of Oulu, Finland</div>
+        <ul><li>Designed a <b>null-calibrated test</b> for oracle candidate selection in thermal heart-rate estimation; led the ICASSP 2027 work and the rebuttal experiments.</li>
+          <li>Built thermal <b>face detection and landmark-driven ROI tracking</b> (YOLO) and respiration / EDA-like signal extraction for the ETFA 2026 paper.</li></ul></div>
+      <div class="tl reveal"><div class="when">2026</div><h3>M.Sc. Computer Science and Engineering (Artificial Intelligence)</h3>
+        <div class="org">University of Oulu, Finland</div>
+        <ul><li>Thesis: <b>Thermal Video-Based Physiological Signal Estimation Using End-to-End Deep Learning Models</b>, adapting rPPG video models to facial thermal video.</li></ul></div>
+      <div class="tl reveal"><div class="when">Jun 2025 – Aug 2025</div><h3>Assistant Researcher (summer)</h3>
+        <div class="org">CMVS, University of Oulu, Finland</div>
+        <ul><li>Wrote a <b>real-time thermal imaging application</b> for the ThermApp camera: USB protocol, frame parsing, flat-field calibration, temperature extraction and YOLOv11 face detection.</li></ul></div>
+      <div class="tl reveal"><div class="when">May 2023 – Jun 2024</div><h3>Junior Software Engineer</h3>
+        <div class="org">Onutiative Ltd</div>
+        <ul><li>Automated sales reporting for IoT devices (Flask): <b>70%</b> less report preparation time.</li>
+          <li>REST APIs for real-time sync between offices in two countries (<b>97.8%</b> uptime); CRM features for multinational clients.</li></ul></div>
+      <div class="tl reveal"><div class="when">2022</div><h3>B.Sc. Computer Science and Engineering (Artificial Intelligence)</h3>
+        <div class="org">North South University, Bangladesh</div>
+        <ul><li>Research on camouflaged object detection, later published at IEEE ICIP 2023 (travel grant to present it).</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <p class="eyebrow">Builds</p>
+    <h2>Projects</h2>
+    <div class="grid3">
+      <article class="panel proj reveal">
+        <div class="shot" data-label="THERMAL · LIVE" style="background-image:url(assets/img2.jpg)" role="img" aria-label="Thermal frame with a detected face"></div>
+        <div class="body"><h3>ThermApp thermal camera app</h3>
+          <p>Python driver and viewer for a USB thermal camera: raw frame decoding, flat-field calibration, per-pixel temperature, live YOLOv11 face detection and dataset capture.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">libusb</span><span class="chip">OpenCV</span><span class="chip">YOLOv11</span></div>
+          <a href="https://github.com/Rakibrahman016/Them_App" target="_blank" rel="noopener">→ GitHub</a></div>
+      </article>
+      <article class="panel proj reveal">
+        <div class="shot" data-label="STATISTICS" style="background-image:url(assets/oracle_candidates.png);background-color:#fff;background-size:contain" role="img" aria-label="Plot of oracle error against number of candidates"></div>
+        <div class="body"><h3>thermal-oracle</h3>
+          <p>Reproducible pipeline behind the ICASSP submission: signal extraction, 168 estimators, oracle and null controls, and a script that rebuilds the headline figure without the raw video.</p>
+          <div class="chips"><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">pandas</span><span class="chip">bootstrap</span></div>
+          <a href="https://github.com/Rakibrahman016/thermal-oracle" target="_blank" rel="noopener">→ GitHub</a></div>
+      </article>
+      <article class="panel proj reveal">
+        <div class="shot" data-label="DETECTION" style="background-image:url(assets/cod2.png)" role="img" aria-label="Camouflaged object detection results"></div>
+        <div class="body"><h3>Camouflaged object localization</h3>
+          <p>Lightweight localization of camouflaged objects using Fourier phase/amplitude cues, local entropy and class activation maps. Published and presented at IEEE ICIP 2023.</p>
+          <div class="chips"><span class="chip">CNN</span><span class="chip">CAM</span><span class="chip">Fourier</span></div>
+          <a href="https://github.com/Rakibrahman016/Multichannel-Localization-ICIP-2023" target="_blank" rel="noopener">→ GitHub</a></div>
+      </article>
+    </div>
+    <div class="panel more reveal"><b>Also built:</b> helmet and licence-plate detection (YOLOv4, TensorFlow, Flask) · traffic-sign classification (VGG16) · face-recognition attendance system (ResNet50, HOG, OpenCV) · text emotion recognition with transformer models · Kickstarter success prediction with PySpark.</div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <p class="eyebrow">Toolkit</p>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="panel sk reveal"><h3>Machine learning &amp; vision</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow / Keras</span><span class="chip">CNNs (ResNet, VGG)</span><span class="chip">YOLO</span><span class="chip">rPPG models (EfficientPhys)</span><span class="chip">OpenCV</span><span class="chip">class activation maps</span></div></div>
+      <div class="panel sk reveal"><h3>Signal processing &amp; statistics</h3><div class="chips"><span class="chip">Welch · FFT · MUSIC</span><span class="chip">filtering &amp; detrending</span><span class="chip">time-series features</span><span class="chip">bootstrap CIs</span><span class="chip">permutation / null tests</span><span class="chip">Wilcoxon tests</span></div></div>
+      <div class="panel sk reveal"><h3>Sensing hardware</h3><div class="chips"><span class="chip">thermal cameras</span><span class="chip">calibration</span><span class="chip">temperature extraction</span><span class="chip">RGB-D</span><span class="chip">PPG · EDA · respiration references</span></div></div>
+      <div class="panel sk reveal"><h3>Software</h3><div class="chips"><span class="chip">Python (NumPy, pandas, SciPy, scikit-learn)</span><span class="chip">C</span><span class="chip">MATLAB</span><span class="chip">Flask</span><span class="chip">REST APIs</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">LaTeX</span></div></div>
+    </div>
+    <p class="lede" style="margin-top:22px;font-size:15px">Languages: English (fluent, IELTS 7.0) · Bengali (native) · Hindi (conversational) · Finnish (basic). Course: Supervised Machine Learning, Stanford Online.</p>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="panel corners contact reveal">
+      <div>
+        <p class="eyebrow">Open channel</p>
+        <h2>Let's talk</h2>
+        <p class="lede" style="margin:0">I'm interested in research internships in computer vision, video understanding for health, multimodal learning and on-device perception.</p>
+      </div>
       <ul>
-        <li><a href="#about" class="navlink">About</a></li>
-        <li><a href="#research-interests" class="navlink">Research Interests</a></li>
-        <li><a href="#thesis" class="navlink">Thesis</a></li>
-        <li><a href="#publications" class="navlink">Publications</a></li>
-        <li><a href="#research-projects" class="navlink">Research Projects</a></li>
-        <li><a href="#experience" class="navlink">Experience</a></li>
-        <li><a href="#engineering-projects" class="navlink">Engineering Projects</a></li>
-        <li><a href="#skills" class="navlink">Skills</a></li>
-        <li><a href="#achievements" class="navlink">Achievements</a></li>
-        <li><a href="#hobbies" class="navlink">Hobbies</a></li>
-        <li><a href="#contact" class="navlink">Contact</a></li>
+        <li><span>email</span><a href="mailto:rakib016706@gmail.com">rakib016706@gmail.com</a></li>
+        <li><span>linkedin</span><a href="https://www.linkedin.com/in/mohammad-rakibur-rahman-b13425207/" target="_blank" rel="noopener">mohammad-rakibur-rahman</a></li>
+        <li><span>github</span><a href="https://github.com/Rakibrahman016" target="_blank" rel="noopener">Rakibrahman016</a></li>
+        <li><span>scholar</span><a href="https://scholar.google.com/citations?hl=en&amp;user=AHQxvEcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><span>based in</span>Oulu, Finland</li>
       </ul>
     </div>
-  </nav>
+  </section>
+</main>
 
-  <main id="main">
-    <section id="about" class="surface">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>About Me</h2>
-        </div>
+<footer><span>© <span id="yr">2026</span> Mohammad Rakibur Rahman</span><span>Press <span class="kbd">/</span> to jump anywhere · hand-built, no trackers</span></footer>
 
-        <div class="about">
-          <div class="about-text">
-            <p>
-              Hello, I’m <strong>Mohammad Rakibur Rahman</strong>, an MSc student in Computer Science and Engineering
-              with a focus on Artificial Intelligence at the <strong>University of Oulu</strong>, Finland.
-              My work sits at the intersection of <strong>computer vision, thermal imaging, multimodal sensing,
-              and intelligent real-time systems</strong>.
-            </p>
-            <p>
-              I am particularly interested in building research-driven systems that can translate complex sensing data
-              into meaningful physiological and behavioral insights. My recent work includes thermal camera software
-              development, calibration and temperature extraction pipelines, face detection in thermal video,
-              and multimodal sensing for non-contact physiological monitoring.
-            </p>
-            <p>
-              Alongside research, I also enjoy building practical systems and turning ideas into working software.
-              I value clarity, experimentation, and applied impact—especially in areas related to healthcare,
-              human-centered AI, and real-time vision applications.
-            </p>
-          </div>
+<div id="cmd" role="dialog" aria-modal="true" aria-label="Jump to"><div class="cmd-box"><input id="cmd-in" placeholder="Jump to… (research, papers, cv, email)" autocomplete="off" aria-label="Search sections"><ul id="cmd-list"></ul></div></div>
 
-          <div class="about-image">
-            <img src="assets/rakib.jpg" alt="Portrait of Mohammad Rakibur Rahman" width="500" height="500" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#yr').textContent = new Date().getFullYear();
 
-    <section id="research-interests" class="alt">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Research Interests</h2>
-          <p>Areas I am actively exploring through research, thesis work, and experimental system development.</p>
-        </div>
+  // ---------- plain view ----------
+  const plainBtn = $('#plain');
+  const isPlain = () => document.body.classList.contains('plain');
+  const calm = () => reduced || isPlain();
+  const setPlain = (on) => {
+    document.body.classList.toggle('plain', on); plainBtn.setAttribute('aria-pressed', on); plainBtn.textContent = on ? 'Sci-fi view' : 'Plain view';
+    try { localStorage.setItem('plain', on ? '1' : ''); } catch (e) {}
+    if (!on) { requestAnimationFrame(drawBg); requestAnimationFrame(loop); } else drawWave(performance.now());
+  };
+  plainBtn.onclick = () => setPlain(!isPlain());
 
-        <ul class="skills-list" style="justify-content:center;">
-          <li>Computer Vision</li>
-          <li>Thermal Imaging</li>
-          <li>Multimodal Physiological Monitoring</li>
-          <li>Contactless Health Sensing</li>
-          <li>Signal Processing</li>
-          <li>Human-Centered AI</li>
-          <li>Real-Time Image Processing</li>
-          <li>Deep Learning for Vision</li>
-          <li>Affective Computing</li>
-          <li>Autonomic Activity Analysis</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="thesis" class="surface">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Master’s Thesis</h2>
-          <p>Current research direction at the Center for Machine Vision and Signal Analysis (CMVS).</p>
-        </div>
-
-        <div class="card">
-          <h3>Development of a Multimodal System for Non-Contact Physiological Monitoring</h3>
-          <p>
-            My thesis investigates whether <strong>thermoregulation-driven temperature dynamics</strong> in facial and palm
-            regions, captured through thermal imaging, can serve as reliable <strong>non-contact indicators of autonomic activity</strong>,
-            particularly respiration-related and electrodermal responses.
-          </p>
-          <p>
-            The system integrates <strong>thermal imaging, RGB-D sensing, and wearable biosensors</strong> to study the relationship between
-            skin temperature dynamics and reference physiological signals. The broader goal is to advance contactless physiological monitoring
-            for applications in healthcare, affective computing, and intelligent human-centered systems.
-          </p>
-
-          <figure class="thesis-figure">
-            <img src="assets/thesisplan.png" alt="Thesis pipeline showing thermal camera, biosignals, ROI extraction, comparison of ROI signals, and phase 3 deep learning or encoder-decoder modeling" loading="lazy" />
-            <figcaption>Overview of the thesis pipeline for multimodal non-contact physiological monitoring.</figcaption>
-          </figure>
-
-          <p class="muted">
-            Affiliation: Center for Machine Vision and Signal Analysis (CMVS), University of Oulu
-          </p>          
-            <p>
-              This work is conducted under the supervision of 
-              <a href="https://sites.google.com/view/constantino-alvarez/home" target="_blank" rel="noopener noreferrer">
-                Dr. Constantino Álvarez Casado
-              </a>, 
-              whose research focuses on computer vision, multimodal sensing, and intelligent perception systems.
-            </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications" class="alt">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Publications</h2>
-          <p>Selected research output and scholarly work.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <h3>A Multichannel Localization Method for Camouflaged Object Detection</h3>
-            <p>
-              <strong>Rahman, M. R.</strong> and co-authors.
-              Presented at the <strong>IEEE International Conference on Image Processing (ICIP 2023)</strong>.
-            </p>
-            <p>
-              This work proposes a lightweight multichannel localization framework for camouflaged object detection using
-              Fourier-based analysis, entropy cues, class activation maps, and global average pooling to highlight discriminative regions.
-            </p>
-            <p class="spacer">
-              <a href="https://www.researchgate.net/publication/374543237_A_Multichannel_Localization_Method_for_Camouflaged_Object_Detection" target="_blank" rel="noopener noreferrer">Paper</a>
-              &nbsp;•&nbsp;
-              <a href="https://github.com/MohammadRakiburRahman/Multichannel-Localization-ICIP-2023" target="_blank" rel="noopener noreferrer">Code</a>
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Google Scholar Profile</h3>
-            <p>
-              For citation record, research visibility, and publication updates, please see my Google Scholar profile.
-            </p>
-            <p class="spacer">
-              <a href="https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ" target="_blank" rel="noopener noreferrer">View Google Scholar</a>
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="research-projects" class="surface">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Research Projects</h2>
-          <p>Projects aligned with my research direction in thermal vision, multimodal sensing, and scientific software.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <h3>ThermApp Thermal Imaging Application</h3>
-            <p>
-              A Python-based software system for the ThermApp infrared camera, including
-              <strong>low-level USB communication</strong>, <strong>real-time frame acquisition</strong>,
-              <strong>sensor calibration</strong>, and <strong>temperature extraction</strong> using Planck-law-based conversion.
-            </p>
-            <p>
-              The system was extended with thermal face detection to support automatic region-of-interest processing
-              in thermal video streams and research-driven analysis workflows.
-            </p>
-            <div class="project-gallery">
-              <img src="assets/img1.jpeg" alt="Thermal output example 1" loading="lazy" />
-              <img src="assets/img2.jpg" alt="Thermal output example 2" loading="lazy" />
-              <img src="assets/demo.gif" alt="Thermal video demo" loading="lazy" />
-            </div>
-            <p class="spacer">
-              <a href="https://github.com/MohammadRakiburRahman/Them_App" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Multimodal Non-Contact Physiological Monitoring</h3>
-            <p>
-              Ongoing research on whether facial and palm thermal dynamics can be used as
-              contactless markers of physiological activity when analyzed together with additional sensing modalities.
-            </p>
-            <p>
-              The work combines thermal imaging, RGB-D sensing, and wearable references to investigate
-              temporal patterns related to autonomic responses and respiratory behavior.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Multichannel Localization for Camouflaged Object Detection</h3>
-            <p>
-              A research project proposing a computationally lightweight localization method for camouflaged objects
-              using Fourier phase-amplitude analysis, local entropy, and class activation maps.
-            </p>
-            <div class="project-gallery">
-              <img src="assets/cod1.jpg" alt="Camouflaged object localization example" loading="lazy" />
-              <img src="assets/cod2.png" alt="Camouflaged object localization result" loading="lazy" />
-            </div>
-            <p class="spacer">
-              <a href="https://github.com/MohammadRakiburRahman/Multichannel-Localization-ICIP-2023" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="alt">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Research & Professional Experience</h2>
-          <p>Academic and industry experience shaping my work in intelligent systems and applied AI.</p>
-        </div>
-
-        <article class="item">
-          <h3>Summer Trainee — Center for Machine Vision & Signal Analysis (CMVS)</h3>
-          <span class="meta">Oulu, Finland • <time datetime="2025-06">June 2025</time> – <time datetime="2025-07">July 2025</time></span>
-          <p>
-            Developed a complete thermal imaging application for the ThermApp infrared camera.
-            Worked on low-level USB communication, real-time frame processing, calibration pipelines,
-            and temperature extraction from raw thermal sensor data. Also explored face detection integration
-            for thermal streams and strengthened research software engineering skills in vision-based sensing.
-          </p>
-        </article>
-
-        <article class="item">
-          <h3>Junior Software Engineer — Onutiative Ltd</h3>
-          <span class="meta">Dhaka, Bangladesh • <time datetime="2023-03">March 2023</time> – <time datetime="2023-05">May 2023</time></span>
-          <p>
-            Designed REST APIs for IoT vending machine systems, improved stock update accuracy,
-            and supported platform reliability through testing and backend development.
-          </p>
-        </article>
-
-        <article class="item">
-          <h3>Software Developer Intern — Onutiative Ltd</h3>
-          <span class="meta">Dhaka, Bangladesh • <time datetime="2023-05">May 2023</time> – <time datetime="2024-06">June 2024</time></span>
-          <p>
-            Built reporting systems for IoT devices using Flask, optimized CRM features, designed RESTful APIs,
-            and developed automation tools including Excel VBA macros to reduce manual effort and improve operations.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="engineering-projects" class="surface">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Engineering Projects</h2>
-          <p>Additional applied AI and software projects beyond my research-focused work.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <h3>Helmet &amp; License Plate Detection</h3>
-            <p>
-              Real-time safety compliance system using <strong>YOLOv4</strong>, integrated with
-              <strong>TensorFlow</strong> and <strong>Flask</strong> to reduce manual inspections.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Traffic Sign Classification</h3>
-            <p>
-              Built a <strong>VGG16-based</strong> traffic sign classifier reaching strong accuracy and designed
-              for robust real-world usage with TensorFlow, Keras, and scikit-learn.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Face Recognition Attendance</h3>
-            <p>
-              Team-led real-time attendance system combining <strong>ResNet50</strong>, <strong>HOG features</strong>,
-              and <strong>OpenCV</strong> for reliable employee recognition and logging.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="alt">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Skills & Tools</h2>
-          <p>Technical, research, and software skills supporting my work.</p>
-        </div>
-
-        <div class="two-column">
-          <div>
-            <h3>Research Skills</h3>
-            <ul class="skills-list">
-              <li>Thermal Imaging Analysis</li>
-              <li>Physiological Signal Processing</li>
-              <li>Multimodal Sensor Fusion</li>
-              <li>Experimental Design</li>
-              <li>Scientific Writing</li>
-              <li>Dataset Annotation</li>
-              <li>Real-Time Data Processing</li>
-              <li>Computer Vision Evaluation</li>
-            </ul>
-
-            <h3>Programming Languages</h3>
-            <ul class="skills-list">
-              <li>Python</li>
-              <li>C</li>
-              <li>PHP</li>
-            </ul>
-
-            <h3>Frameworks & Libraries</h3>
-            <ul class="skills-list">
-              <li>PyTorch</li>
-              <li>TensorFlow</li>
-              <li>Keras</li>
-              <li>OpenCV</li>
-              <li>Flask</li>
-              <li>scikit-learn</li>
-              <li>NumPy</li>
-              <li>Pandas</li>
-              <li>SciPy</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Software & Development</h3>
-            <ul class="skills-list">
-              <li>Git</li>
-              <li>Agile & Scrum</li>
-              <li>REST APIs</li>
-              <li>UML</li>
-              <li>Excel VBA</li>
-              <li>Research Prototyping</li>
-            </ul>
-
-            <h3>Databases</h3>
-            <ul class="skills-list">
-              <li>MySQL</li>
-              <li>SQLite</li>
-              <li>PostgreSQL</li>
-            </ul>
-
-            <h3>Languages</h3>
-            <ul class="language-list">
-              <li>English — Fluent</li>
-              <li>Finnish — Basic</li>
-              <li>Bengali — Native</li>
-              <li>Hindi — Conversational</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="achievements" class="surface">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Achievements</h2>
-          <p>Research and academic milestones.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <h3>IEEE ICIP 2023 Publication</h3>
-            <p>Published research work on camouflaged object detection at a leading international image processing conference.</p>
-          </article>
-
-          <article class="card">
-            <h3>Research Assistant Grant</h3>
-            <p>Received a summer research assistant grant at the University of Oulu.</p>
-          </article>
-
-          <article class="card">
-            <h3>Travel Grant</h3>
-            <p>Selected as one of a limited number of recipients for travel support related to IEEE ICIP participation.</p>
-          </article>
-
-          <article class="card">
-            <h3>Certifications</h3>
-            <p>Stanford Online: Supervised Machine Learning. IELTS overall band 7.0.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section id="hobbies" class="surface">
-  <div class="wrapper">
-    <div class="section-title">
-      <h2>Hobbies & Personal Interests</h2>
-      <p>Activities that keep me creative, curious, and balanced outside research.</p>
-    </div>
-
-    <div class="grid">
-
-      <article class="card">
-        <img class="thumb" src="./assets/Bike.jpeg" alt="Cycling through Finnish landscapes" loading="lazy" />
-        <h3>Bike Riding</h3>
-        <p>
-          Cycling helps me relax and explore the beautiful landscapes of Finland. 
-          It also gives me time to reflect on research ideas and clear my mind.
-        </p>
-      </article>
-
-      <article class="card">
-        <img class="thumb" src="./assets/advanture.jpeg" alt="Adventure and exploration" loading="lazy" />
-        <h3>Adventure & Exploration</h3>
-        <p>
-          I enjoy exploring new places, trying new activities, and stepping outside my comfort zone.
-          Adventure keeps life exciting and builds resilience.
-        </p>
-      </article>
-
-      <article class="card">
-        <img class="thumb" src="./assets/photography.jpeg" alt="Photography" loading="lazy" />
-        <h3>Photography</h3>
-        <p>
-          Photography is a creative outlet where I capture landscapes and everyday moments.
-          It strengthens my attention to detail and visual observation.
-        </p>
-      </article>
-
-      <article class="card">
-        <h3>Teaching & Mentoring</h3>
-        <p>
-          I have over seven years of teaching experience. Helping students understand difficult concepts 
-          is something I genuinely enjoy and it improves how I communicate complex ideas.
-        </p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-    <section id="contact" class="alt">
-      <div class="wrapper">
-        <div class="section-title">
-          <h2>Contact</h2>
-          <p>I am open to research collaboration, thesis-related discussion, and opportunities in computer vision, AI, and sensing systems.</p>
-        </div>
-
-        <ul class="skills-list" style="justify-content:center; margin-top: 16px;">
-          <li><strong>Email:</strong> <a href="mailto:Mohammad.R.Rahman@oulu.fi">Mohammad.R.Rahman@oulu.fi</a></li>
-          <li><strong>Google Scholar:</strong> <a href="https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ" target="_blank" rel="noopener noreferrer">Profile</a></li>
-          <li><strong>GitHub:</strong> <a href="https://github.com/MohammadRakiburRahman" target="_blank" rel="noopener noreferrer">MohammadRakiburRahman</a></li>
-          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/mohammad-rakibur-rahman-b13425207/" target="_blank" rel="noopener noreferrer">Mohammad Rakibur Rahman</a></li>
-          <li><strong>Location:</strong> Oulu, Finland</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer role="contentinfo">
-    <div class="wrapper">
-      © <span id="year"></span> Mohammad Rakibur Rahman<br />
-      <a href="https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-      |
-      <a href="https://github.com/MohammadRakiburRahman" target="_blank" rel="noopener noreferrer">GitHub</a>
-      |
-      <a href="https://www.linkedin.com/in/mohammad-rakibur-rahman-b13425207/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
-  </footer>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mohammad Rakibur Rahman",
-    "jobTitle": "MSc Student in Computer Vision and Artificial Intelligence",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Oulu",
-      "addressCountry": "FI"
-    },
-    "email": "mailto:Mohammad.R.Rahman@oulu.fi",
-    "url": "https://rakibrahman016.github.io/My_Portfolio/",
-    "sameAs": [
-      "https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ",
-      "https://www.linkedin.com/in/mohammad-rakibur-rahman-b13425207/",
-      "https://github.com/MohammadRakiburRahman"
-    ],
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "University of Oulu"
-      },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "North South University"
-      }
-    ]
+  // ---------- boot ----------
+  const boot = $('#boot');
+  let seen = null; try { seen = sessionStorage.getItem('booted'); } catch (e) {}
+  let booting = false;
+  const endBoot = () => { if (!booting) return; booting = false; boot.classList.add('gone'); try { sessionStorage.setItem('booted', '1'); } catch (e) {} setTimeout(() => boot.remove(), 500); startTyped(); };
+  let startPlain = false; try { startPlain = localStorage.getItem('plain') === '1'; } catch (e) {}
+  if (startPlain) document.body.classList.add('plain'), plainBtn.setAttribute('aria-pressed', true), plainBtn.textContent = 'Sci-fi view';
+  if (seen || calm()) { boot.remove(); setTimeout(startTyped, 600); }
+  else {
+    booting = true;
+    const lines = ['> initialising sensor array', '  thermal camera ........ <span class="ok">online</span>', '  rgb camera ............ <span class="ok">online</span>', '  signal pipeline ....... <span class="ok">ready</span>', '> loading profile: M. R. RAHMAN', '> welcome.'];
+    const pre = $('#boot-text'); let i = 0;
+    const step = () => { if (!booting) return; if (i >= lines.length) return setTimeout(endBoot, 380); pre.innerHTML += lines[i++] + '\n'; setTimeout(step, 200); };
+    step();
+    addEventListener('keydown', endBoot, { once: true });
+    boot.addEventListener('pointerdown', endBoot, { once: true });
   }
-  </script>
 
-  <script>
-    const links = Array.from(document.querySelectorAll('.navlink'));
-    const sections = links
-      .map(a => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
-
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const id = '#' + entry.target.id;
-        const link = links.find(a => a.getAttribute('href') === id);
-
-        if (entry.isIntersecting) {
-          links.forEach(a => {
-            a.classList.remove('active');
-            a.removeAttribute('aria-current');
-          });
-          if (link) {
-            link.classList.add('active');
-            link.setAttribute('aria-current', 'page');
-          }
-        }
-      });
-    }, {
-      rootMargin: "-45% 0px -45% 0px",
-      threshold: 0.01
-    });
-
-    sections.forEach(sec => navObserver.observe(sec));
-
-    const themeToggle = document.getElementById('themeToggle');
-    const applyTheme = (theme) => {
-      document.documentElement.setAttribute('data-theme', theme);
-      themeToggle.setAttribute('aria-pressed', theme === 'dark');
+  // ---------- typed line ----------
+  let typedStarted = false;
+  function startTyped() {
+    if (typedStarted || calm()) return; typedStarted = true;
+    const el = $('#typed');
+    const phrases = ['I build camera systems that read breathing and pulse without touching people.', 'Thermal + RGB video, from USB drivers to deep models.', 'I test whether a result is real before I believe it.'];
+    let p = 0, c = phrases[0].length, del = false;
+    const tick = () => {
+      if (isPlain()) { el.textContent = phrases[0]; typedStarted = false; return; }
+      const s = phrases[p];
+      el.textContent = s.slice(0, c);
+      if (!del && c < s.length) { c++; return setTimeout(tick, 30); }
+      if (!del) { del = true; return setTimeout(tick, 2600); }
+      if (c > 0) { c = Math.max(0, c - 2); return setTimeout(tick, 12); }
+      del = false; p = (p + 1) % phrases.length; setTimeout(tick, 300);
     };
+    setTimeout(tick, 1800);
+  }
 
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme) {
-      applyTheme(storedTheme);
+  // ---------- background: drifting particle network ----------
+  const cv = $('#bg'), ctx = cv.getContext('2d');
+  let W, H, D, pts = [], mx = -1e4, my = -1e4;
+  const resize = () => { D = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * D; H = cv.height = innerHeight * D;
+    const n = Math.min(110, Math.floor(innerWidth * innerHeight / 14000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25 * D, vy: (Math.random() - .5) * .25 * D, r: (Math.random() * 1.4 + .4) * D })); };
+  addEventListener('resize', resize); resize();
+  addEventListener('pointermove', (e) => { mx = e.clientX * D; my = e.clientY * D; });
+  function drawBg() {
+    if (isPlain()) return;
+    ctx.clearRect(0, 0, W, H);
+    const link = 130 * D;
+    for (const p of pts) {
+      if (!reduced) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      const near = Math.hypot(p.x - mx, p.y - my) < link * 1.3;
+      ctx.fillStyle = near ? 'rgba(255,138,61,.9)' : 'rgba(94,242,255,.55)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
     }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < link) { ctx.strokeStyle = `rgba(94,242,255,${(1 - d / link) * .16})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    if (!reduced && !document.hidden) requestAnimationFrame(drawBg);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !calm()) requestAnimationFrame(drawBg); });
+  drawBg();
 
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(current);
-      localStorage.setItem('theme', current);
-    });
+  // ---------- thermal scanner on the portrait (false colour, for fun) ----------
+  const scan = $('#scan'), img = $('#photo'), tc = $('#thermal'), ret = $('#ret'), tbtn = $('#scan-toggle'), mode = $('#scan-mode');
+  const stops = [[0, 0, 0, 4], [.2, 66, 10, 104], [.4, 147, 38, 103], [.6, 221, 81, 58], [.8, 252, 165, 10], [1, 252, 255, 164]];
+  const lut = new Uint8ClampedArray(256 * 3);
+  for (let v = 0; v < 256; v++) { const t = v / 255; let k = 0; while (k < stops.length - 2 && t > stops[k + 1][0]) k++; const [t0, r0, g0, b0] = stops[k], [t1, r1, g1, b1] = stops[k + 1]; const f = (t - t0) / (t1 - t0); lut[v * 3] = r0 + (r1 - r0) * f; lut[v * 3 + 1] = g0 + (g1 - g0) * f; lut[v * 3 + 2] = b0 + (b1 - b0) * f; }
+  let made = false, pinned = false;
+  const makeThermal = () => {
+    if (made || !img.complete) return; made = true;
+    try {
+      const c = tc.getContext('2d'); c.drawImage(img, 0, 0, tc.width, tc.height);
+      const d = c.getImageData(0, 0, tc.width, tc.height), a = d.data;
+      for (let i = 0; i < a.length; i += 4) {
+        const r = a[i], g = a[i + 1], b = a[i + 2];
+        const warm = Math.max(0, r - b) * 2.2, lum = .3 * r + .59 * g + .11 * b;
+        const v = Math.max(0, Math.min(255, warm * 1.4 + (255 - lum) * .12 + 12)) | 0;
+        a[i] = lut[v * 3]; a[i + 1] = lut[v * 3 + 1]; a[i + 2] = lut[v * 3 + 2];
+      }
+      c.putImageData(d, 0, 0);
+    } catch (e) { made = false; /* opened from disk: canvas blocked, keep the photo */ }
+  };
+  const setThermal = (on) => { if (on) makeThermal(); scan.classList.toggle('thermal', on); tbtn.setAttribute('aria-pressed', on); mode.textContent = on ? 'THERMAL · false colour' : 'RGB · visible'; };
+  tbtn.onclick = () => { pinned = !scan.classList.contains('thermal'); setThermal(pinned); };
+  let hovering = false;
+  scan.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; setThermal(true); } });
+  scan.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; setThermal(pinned); } });
+  scan.addEventListener('click', () => { pinned = !pinned; setThermal(pinned || hovering); });
+  scan.addEventListener('pointermove', (e) => { const r = scan.getBoundingClientRect(); ret.style.left = `${e.clientX - r.left}px`; ret.style.top = `${e.clientY - r.top}px`; });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  // ---------- oracle lab (numbers from the thermal-oracle result tables) ----------
+  const K = [1, 5, 10, 20, 168], ORACLE = [27.38, 7.85, 4.65, 2.82, 0.91], FIXED = [27.38, 15.77, 14.08, 12.50, 10.74], CONST = 8.61, MAX = 28;
+  const NOTES = [
+    'With <b>one</b> candidate, the oracle and the best fixed method are the same thing, and both are far worse than always guessing the average.',
+    'With only <b>5</b> candidates, the oracle already beats the constant predictor, even though there is <b>no cardiac signal</b> in the data.',
+    '<b>10</b> candidates recover 96% of the inflation available at 168. The oracle looks like a strong method; the best real method does not.',
+    '<b>20</b> candidates: oracle 2.82 bpm. Picking per window with the answer key is doing the work, not the signal.',
+    'All <b>168</b> candidates: oracle 0.91 bpm. Swap in a different person\'s thermal signal and the score is almost the same.',
+  ];
+  const steps = $('#oracle-lab .k-steps');
+  const pct = (v) => `${(v / MAX) * 100}%`;
+  document.querySelectorAll('.const-line').forEach((l) => (l.style.left = pct(CONST)));
+  $('#b-const').style.width = pct(CONST);
+  let auto = !calm(), ki = 0;
+  const setK = (i) => {
+    $('#b-oracle').style.width = pct(ORACLE[i]); $('#b-fixed').style.width = pct(FIXED[i]);
+    $('#o-oracle').textContent = ORACLE[i].toFixed(2); $('#o-fixed').textContent = FIXED[i].toFixed(2);
+    $('#k-label').textContent = `K = ${K[i]}`; $('#k-note').innerHTML = NOTES[i];
+    steps.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  };
+  K.forEach((k, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `K=${k}`; b.onclick = () => { auto = false; setK(i); }; steps.append(b); });
+  setK(auto ? 0 : 4);
+  if (auto && 'IntersectionObserver' in window) {
+    const labObs = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return; labObs.disconnect();
+      const run = () => { if (!auto || ki >= 4) return; setK(++ki); setTimeout(run, 1700); };
+      setTimeout(run, 900);
+    }, { threshold: .5 });
+    labObs.observe($('#oracle-lab'));
+  }
+
+  // ---------- ETFA pipeline + illustrative waveform ----------
+  const wave = $('#wave'), wc = wave.getContext('2d');
+  let stage = 'thermal video';
+  const t0 = performance.now();
+  const stepsP = document.querySelectorAll('.pipe-step');
+  stepsP.forEach((s) => {
+    const on = () => { stepsP.forEach((x) => x.classList.toggle('on', x === s)); stage = s.dataset.k; $('#pipe-label').textContent = stage; if (calm()) drawWave(performance.now()); };
+    s.tabIndex = 0; s.addEventListener('pointerenter', on); s.addEventListener('focus', on); s.addEventListener('click', on);
+  });
+  stepsP[0].classList.add('on');
+  const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
+  function drawWave(now) {
+    const d = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, wave.clientWidth * d), h = Math.max(1, wave.clientHeight * d);
+    if (wave.width !== w || wave.height !== h) { wave.width = w; wave.height = h; }
+    wc.clearRect(0, 0, w, h);
+    const t = (now - t0) / 1000;
+    const slow = (x) => Math.sin(x * .35 + t * .25) * .9;
+    const breath = (x) => Math.sin(x * 2.1 + t * 1.6) * .45;
+    const pulse = (x) => Math.sin(x * 7.5 + t * 7) * .14;
+    const noise = (x) => Math.sin(x * 31 + t * 13) * .09 + Math.sin(x * 53 - t * 9) * .06;
+    const sets = {
+      'thermal video': [[(x) => slow(x) + breath(x) + pulse(x) + noise(x), css('--muted')]],
+      'regions': [[(x) => slow(x) + breath(x) + pulse(x) + noise(x) * .35, css('--cyan')]],
+      'decomposition': [[slow, css('--violet')], [(x) => breath(x) + pulse(x), css('--cyan')]],
+      'estimates': [[slow, css('--violet')], [breath, css('--cyan')], [pulse, css('--hot')]],
+    };
+    for (const [f, col] of sets[stage]) {
+      wc.strokeStyle = col; wc.lineWidth = 2 * d; wc.beginPath();
+      for (let px = 0; px <= w; px += 3 * d) { const x = (px / w) * 12, y = h / 2 - f(x) * h * .26; px ? wc.lineTo(px, y) : wc.moveTo(px, y); }
+      wc.stroke();
+    }
+  }
+  let waveVisible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { waveVisible = es[0].isIntersecting; if (waveVisible && !calm()) requestAnimationFrame(loop); }).observe(wave);
+  function loop(now) { drawWave(now); if (!calm() && waveVisible && !document.hidden) requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+  addEventListener('resize', () => drawWave(performance.now()));
+
+  // ---------- reveal on scroll + active nav ----------
+  if ('IntersectionObserver' in window) {
+    const rev = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach((el) => rev.observe(el));
+    const navObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.querySelectorAll('.nav-links a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`)); }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach((s) => navObs.observe(s));
+  } else document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+
+  // ---------- command palette ----------
+  const CMDS = [['Research', '#research', 'mission log oracle thermal'], ['Publications', '#publications', 'papers doi'], ['Experience', '#experience', 'work education timeline'], ['Projects', '#projects', 'github builds thermapp'], ['Skills', '#skills', 'toolkit python pytorch'], ['Contact', '#contact', 'email linkedin'],
+    ['Download CV', 'assets/Rahman_MohammadRakibur_CV.pdf', 'resume pdf'], ['Email me', 'mailto:rakib016706@gmail.com', 'mail contact'], ['GitHub', 'https://github.com/Rakibrahman016', 'code repos'], ['Google Scholar', 'https://scholar.google.com/citations?hl=en&user=AHQxvEcAAAAJ', 'citations papers'], ['Toggle plain view', 'plain', 'theme light print']];
+  const cmd = $('#cmd'), cin = $('#cmd-in'), clist = $('#cmd-list');
+  let sel = 0, shown = CMDS;
+  const render = () => {
+    const q = cin.value.toLowerCase().trim();
+    shown = CMDS.filter(([n, , k]) => !q || `${n} ${k}`.toLowerCase().includes(q)); sel = Math.min(sel, Math.max(0, shown.length - 1));
+    clist.replaceChildren(...shown.map(([n, h], i) => { const li = document.createElement('li'); li.className = i === sel ? 'sel' : ''; li.innerHTML = `<span>${n}</span><em>${h.startsWith('#') ? 'section' : h === 'plain' ? 'view' : 'link'}</em>`; li.onclick = () => go(i); return li; }));
+  };
+  const open = () => { cmd.classList.add('open'); cin.value = ''; sel = 0; render(); cin.focus(); };
+  const close = () => cmd.classList.remove('open');
+  const go = (i) => { const c = shown[i]; if (!c) return; close(); const h = c[1]; if (h === 'plain') plainBtn.click(); else if (h.startsWith('#')) location.hash = h; else if (h.startsWith('mailto')) location.href = h; else window.open(h, '_blank', 'noopener'); };
+  $('#cmd-open').onclick = open;
+  cin.oninput = () => { sel = 0; render(); };
+  cin.onkeydown = (e) => { if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, shown.length - 1); render(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); render(); e.preventDefault(); } else if (e.key === 'Enter') go(sel); else if (e.key === 'Escape') close(); };
+  cmd.onclick = (e) => { if (e.target === cmd) close(); };
+  addEventListener('keydown', (e) => {
+    if (booting || cmd.classList.contains('open') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (e.key === '/' || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); open(); }
+  });
+})();
+</script>
 </body>
 </html>
